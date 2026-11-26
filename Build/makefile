@@ -157,7 +157,7 @@ mass.o: FFLAGS += $(FOPENMPFLAGS)
 pres.o: FFLAGS += $(FOPENMPFLAGS)
 turb.o: FFLAGS += $(FOPENMPFLAGS)
 velo.o: FFLAGS += $(FOPENMPFLAGS)
-radi.o: FFLAGS += $(FOPENMPFLAGS)
+radi.o: FFLAGS += $(FOPENMPFLAGS) $(if $(filter ompi_gnu_linux,$(MAKECMDGOALS)),-std=gnu -ffree-line-length-none)
 wall.o: FFLAGS += $(FOPENMPFLAGS)
 main.o: FFLAGS += $(FOPENMPFLAGS)
 
